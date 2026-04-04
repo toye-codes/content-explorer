@@ -1,14 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@/components/Card"; 
-import { Button } from "@/components/Button"; 
+import { Card } from "@/components/Card";
+import { Button } from "@/components/Button";
 import { Product } from "@/types";
 
 type ProductCardProps = {
   product: Product;
+  priority?: boolean; // 👈 control from parent
 };
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({
+  product,
+  priority = false,
+}: ProductCardProps) => {
   return (
     <Card className="flex flex-col gap-3 h-full">
       {/* Image */}
@@ -19,9 +23,8 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             alt={product.title}
             fill
             className="object-cover"
-            sizes="(max-width: 640px) 100vw,
-                   (max-width: 1024px) 50vw,
-                   25vw"
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-sm text-gray-500">
@@ -45,7 +48,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       </div>
 
       {/* Action */}
-      <Link href={`/items/${product.id}`} className="mt-auto">
+      <Link href={`/product/${product.id}`} className="mt-auto">
         <Button className="w-full">View Product</Button>
       </Link>
     </Card>

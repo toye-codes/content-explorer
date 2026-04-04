@@ -17,6 +17,30 @@ export type SearchProps = {
   className?: string;
 };
 
+type Category = {
+  slug: string;
+  name: string;
+  url: string;
+};
+
+
+
+export type FilterBarProps = {
+  categories: Category[];
+
+  category?: string;
+  onCategoryChange?: (value: string) => void;
+
+  price?: string;
+  onPriceChange?: (value: string) => void;
+
+  rating?: string;
+  onRatingChange?: (value: string) => void;
+
+  stock?: string;
+  onStockChange?: (value: string) => void;
+};
+
 export type ButtonProps = {
   children: React.ReactNode;
   onClick?: () => void;
@@ -30,11 +54,7 @@ export type CardProps = {
   className?: string;
 };
 
-export type FilterBarProps = {
-  category?: string;
-  onCategoryChange?: (value: string) => void;
-  categories?: string[];
-};
+
 
 export type EmptyStateProps = {
   message?: string;
@@ -43,4 +63,18 @@ export type EmptyStateProps = {
 export type ErrorStateProps = {
   message?: string;
   onRetry?: () => void;
+};
+
+
+export type GetItemsParams = {
+  limit?: number;
+  skip?: number;
+  search?: string;
+  category?: string;
+};
+
+
+export type ErrorProps = {
+  error: Error;
+  reset: () => void;
 };

@@ -2,7 +2,7 @@ import { SearchProps } from "@/types";
 
 export const SearchBar = ({
   value,
-  // onChange,
+  onChange,
   placeholder = "",
   className = "",
 }: SearchProps) => {
@@ -10,12 +10,12 @@ export const SearchBar = ({
     <input
       type="text"
       value={value}
-      // onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       className={`
         w-full px-4 py-2.5
         border-2 border-gray-300 shadow-sm
-        rounded-lg
+        rounded-2xl
         bg-white text-black
         placeholder:text-gray-500
         outline-none
