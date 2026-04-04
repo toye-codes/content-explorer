@@ -16,7 +16,8 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
-    const product = await getProductById(params.id);
+    const id = await params.id;
+    const product = await getProductById(id);
 
     return {
       title: product.title,
